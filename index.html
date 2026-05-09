@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Monica Jain – Laser & Dermatology Clinic, Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0061a1;
+    --blue-dark: #004d80;
+    --blue-light: #e8f3fb;
+    --blue-pale: #f0f7fc;
+    --green: #2e7d32;
+    --green-light: #e8f5e9;
+    --orange: #e65100;
+    --orange-light: #fff3e0;
+    --gray-light: #f5f5f5;
+    --border: #dde5ee;
+    --text: #1a1a2e;
+    --text-mid: #566475;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--white); color: var(--text); }
+
+  /* TOP UTILITY BAR */
+  .utility-bar {
+    background: var(--blue-dark); color: rgba(255,255,255,0.85);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 38px; font-size: 0.78rem;
+  }
+  .utility-bar a { color: rgba(255,255,255,0.75); text-decoration: none; margin-left: 1.5rem; }
+  .utility-bar a:hover { color: #fff; }
+
+  /* MAIN NAV */
+  nav {
+    background: #fff; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem; height: 68px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 0.8rem; }
+  .logo-icon { width: 40px; height: 40px; background: var(--blue); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; }
+  .logo-text { line-height: 1.2; }
+  .logo-text .l1 { font-family: 'Bitter', serif; font-size: 1.1rem; color: var(--blue-dark); font-weight: 700; }
+  .logo-text .l2 { font-size: 0.7rem; color: var(--text-mid); letter-spacing: 0.06em; text-transform: uppercase; }
+  nav ul { list-style: none; display: flex; gap: 0; }
+  nav ul li a { display: block; color: var(--text-mid); font-size: 0.88rem; font-weight: 600; padding: 0.6rem 1.1rem; text-decoration: none; border-bottom: 3px solid transparent; transition: all 0.2s; }
+  nav ul li a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+  .nav-appt { background: var(--blue) !important; color: #fff !important; border-radius: 4px !important; padding: 0.55rem 1.3rem !important; margin-left: 0.5rem !important; border-bottom: none !important; transition: background 0.3s !important; }
+  .nav-appt:hover { background: var(--blue-dark) !important; border-bottom: none !important; }
+
+  /* HERO */
+  .hero { background: var(--blue-pale); border-bottom: 1px solid var(--border); padding: 4.5rem 3rem 0; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: start; }
+  .hero-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--blue); font-weight: 700; margin-bottom: 0.8rem; }
+  .hero h1 { font-family: 'Bitter', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); color: var(--blue-dark); line-height: 1.2; margin-bottom: 1.2rem; }
+  .hero p { font-size: 1rem; color: var(--text-mid); line-height: 1.8; max-width: 520px; margin-bottom: 2rem; }
+  .hero-info-pills { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .info-pill { background: var(--blue-light); color: var(--blue-dark); font-size: 0.8rem; font-weight: 600; padding: 0.4rem 1rem; border-radius: 20px; border: 1px solid #bee2f5; }
+  .hero-btns { display: flex; gap: 1rem; margin-bottom: 3rem; }
+  .btn-blue { background: var(--blue); color: #fff; padding: 0.85rem 2rem; text-decoration: none; font-size: 0.9rem; font-weight: 600; border-radius: 4px; transition: background 0.3s; }
+  .btn-blue:hover { background: var(--blue-dark); }
+  .btn-outline-blue { border: 2px solid var(--blue); color: var(--blue); padding: 0.85rem 2rem; text-decoration: none; font-size: 0.9rem; font-weight: 600; border-radius: 4px; transition: all 0.3s; }
+  .btn-outline-blue:hover { background: var(--blue); color: #fff; }
+  .hero-stats { display: flex; gap: 0; border-top: 2px solid var(--border); padding-top: 1.5rem; }
+  .h-stat { flex: 1; text-align: center; padding: 0 1rem; border-right: 1px solid var(--border); }
+  .h-stat:last-child { border-right: none; }
+  .h-stat-num { font-family: 'Bitter', serif; font-size: 2rem; color: var(--blue); }
+  .h-stat-label { font-size: 0.75rem; color: var(--text-mid); }
+
+  /* SEARCH PANEL */
+  .search-panel { background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,97,161,0.1); margin-top: -1rem; overflow: hidden; }
+  .search-panel-head { background: var(--blue); color: #fff; padding: 1rem 1.5rem; font-family: 'Bitter', serif; font-size: 1rem; }
+  .search-panel-body { padding: 1.5rem; }
+  .main-search { display: flex; border: 2px solid var(--green); border-radius: 6px; overflow: hidden; margin-bottom: 1.2rem; }
+  .main-search input { flex: 1; padding: 0.85rem 1rem; border: none; outline: none; font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; }
+  .main-search button { background: var(--green); color: #fff; border: none; padding: 0 1.3rem; font-size: 1rem; cursor: pointer; font-weight: 700; transition: background 0.2s; }
+  .main-search button:hover { background: var(--green-light); color: var(--green); }
+  .alpha-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mid); margin-bottom: 0.6rem; }
+  .alpha-row { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 1.2rem; }
+  .alpha-btn { width: 28px; height: 28px; background: var(--blue-light); border: none; color: var(--blue-dark); font-size: 0.82rem; font-weight: 700; cursor: pointer; border-radius: 3px; transition: all 0.15s; font-family: 'Bitter', serif; }
+  .alpha-btn:hover { background: var(--blue); color: #fff; }
+  .alpha-btn.active { background: var(--blue); color: #fff; }
+  .search-results { display: none; }
+  .search-results.show { display: block; }
+  .result-group { margin-bottom: 1rem; }
+  .result-group-head { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mid); font-weight: 700; padding: 0.3rem 0; border-bottom: 1px solid var(--border); margin-bottom: 0.4rem; }
+  .result-item { padding: 0.4rem 0; font-size: 0.85rem; color: var(--blue); cursor: pointer; transition: color 0.15s; }
+  .result-item:hover { color: var(--blue-dark); text-decoration: underline; }
+  .quick-cond { }
+  .quick-cond .qc-head { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-mid); margin-bottom: 0.6rem; }
+  .cond-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .cond-tag { background: var(--blue-light); color: var(--blue-dark); font-size: 0.78rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; border: 1px solid #bee2f5; transition: all 0.2s; }
+  .cond-tag:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* CONTENT SECTIONS */
+  .content-grid { max-width: 1200px; margin: 0 auto; padding: 4rem 3rem; display: grid; grid-template-columns: 1fr 320px; gap: 3rem; }
+  .section-label-blue { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--blue); font-weight: 700; margin-bottom: 0.5rem; }
+  .section-h2 { font-family: 'Bitter', serif; font-size: 2rem; color: var(--blue-dark); margin-bottom: 2rem; }
+
+  /* DISEASE A-Z GRID */
+  .condition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 3rem; }
+  .cond-card { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: 4px; transition: all 0.2s; cursor: default; background: #fff; }
+  .cond-card:hover { border-color: var(--blue); background: var(--blue-pale); }
+  .cond-card .cond-letter { background: var(--blue); color: #fff; width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Bitter', serif; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+  .cond-card .cond-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+  .cond-card .cond-type { font-size: 0.72rem; color: var(--text-mid); }
+
+  /* TREATMENTS */
+  .treatment-list { display: flex; flex-direction: column; gap: 0; }
+  .treatment-item { padding: 1.2rem; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 50px 1fr auto; gap: 1rem; align-items: center; transition: background 0.2s; }
+  .treatment-item:first-child { border-top: 1px solid var(--border); }
+  .treatment-item:hover { background: var(--blue-pale); }
+  .ti-icon { width: 40px; height: 40px; background: var(--blue-light); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .ti-body h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
+  .ti-body p { font-size: 0.8rem; color: var(--text-mid); }
+  .ti-badge { font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 10px; white-space: nowrap; }
+  .badge-laser { background: var(--orange-light); color: var(--orange); }
+  .badge-medical { background: var(--green-light); color: var(--green); }
+  .badge-cosmetic { background: var(--blue-light); color: var(--blue); }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+  .sb-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .sb-card-head { background: var(--blue); color: #fff; padding: 0.8rem 1.2rem; font-family: 'Bitter', serif; font-size: 0.95rem; }
+  .sb-card-body { padding: 1.2rem; }
+  .sb-info-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); color: var(--text-mid); }
+  .sb-info-row:last-child { border-bottom: none; }
+  .sb-info-row span:last-child { font-weight: 700; color: var(--text); }
+  .sb-appt { background: var(--blue); color: #fff; display: block; text-align: center; padding: 0.9rem; text-decoration: none; font-weight: 700; font-size: 0.9rem; border-radius: 4px; transition: background 0.3s; }
+  .sb-appt:hover { background: var(--blue-dark); }
+  .sb-emergency { background: var(--orange-light); border-color: #ffcc80; }
+  .sb-emergency .sb-card-head { background: var(--orange); }
+  .sb-emergency p { font-size: 0.82rem; color: var(--orange); font-weight: 600; text-align: center; padding: 0.8rem 0; }
+
+  /* APPOINTMENT SECTION */
+  .appt-section { background: var(--blue-dark); color: #fff; padding: 5rem 3rem; }
+  .appt-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .appt-left h2 { font-family: 'Bitter', serif; font-size: 2.5rem; margin-bottom: 1rem; }
+  .appt-left p { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 2rem; }
+  .appt-steps { display: flex; flex-direction: column; gap: 1rem; }
+  .appt-step { display: flex; gap: 1rem; align-items: flex-start; }
+  .as-num { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.12); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bitter', serif; font-size: 0.95rem; flex-shrink: 0; }
+  .as-text h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .as-text p { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+  .appt-form-panel { background: #fff; border-radius: 8px; padding: 2.5rem; color: var(--text); }
+  .appt-form-panel h3 { font-family: 'Bitter', serif; font-size: 1.4rem; color: var(--blue-dark); margin-bottom: 1.5rem; }
+  .af-row { margin-bottom: 1rem; }
+  .af-row label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-mid); margin-bottom: 0.3rem; }
+  .af-row input, .af-row select, .af-row textarea { width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; outline: none; border-radius: 4px; transition: border-color 0.2s; }
+  .af-row input:focus, .af-row select:focus, .af-row textarea:focus { border-color: var(--blue); }
+  .af-row textarea { height: 80px; resize: none; }
+  .af-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .af-submit { background: var(--blue); color: #fff; border: none; width: 100%; padding: 1rem; font-family: 'Source Sans 3', sans-serif; font-size: 0.95rem; font-weight: 700; border-radius: 4px; cursor: pointer; transition: background 0.3s; }
+  .af-submit:hover { background: var(--blue-dark); }
+
+  footer { background: var(--text); color: rgba(255,255,255,0.6); padding: 3rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2rem; }
+  .footer-brand p { font-size: 0.8rem; line-height: 1.7; margin-top: 0.6rem; }
+  .footer-brand .fb-logo { font-family: 'Bitter', serif; font-size: 1.1rem; color: #fff; }
+  .footer-col h5 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); margin-bottom: 0.8rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.4rem; }
+  .footer-col ul li a { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-decoration: none; }
+  .footer-col ul li a:hover { color: #fff; }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; font-size: 0.75rem; }
+
+  @media(max-width:900px) {
+    nav { padding: 0 1rem; }
+    .utility-bar { padding: 0 1rem; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem 0; }
+    .content-grid { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    .condition-grid { grid-template-columns: 1fr; }
+    .appt-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .appt-section { padding: 4rem 1.5rem; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .af-2col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <span>Dr. Monica Jain (MBBS, MD) – Laser & Dermatology Clinic · Kondhwa Budruk, Pune</span>
+  <div>
+    <a href="#appt">📅 Book Appointment</a>
+    <a href="#conditions">Conditions A–Z</a>
+    <a href="#treatments">Treatments</a>
+  </div>
+</div>
+
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-icon">🔬</div>
+    <div class="logo-text"><div class="l1">Dr. Monica Jain</div><div class="l2">MBBS, MD · Laser & Dermatology</div></div>
+  </div>
+  <ul>
+    <li><a href="#conditions">Conditions & Treatments</a></li>
+    <li><a href="#treatments">Laser Services</a></li>
+    <li><a href="#appt">Find Us</a></li>
+    <li><a href="#appt" class="nav-appt">Request Appointment</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Laser Dermatology · Kondhwa Budruk, Pune</div>
+      <h1>Advanced Laser & Skin Care by Dr. Monica Jain</h1>
+      <p>Board-certified dermatologist specializing in laser treatments, cosmetic procedures, and evidence-based skin care. Serving Kondhwa Budruk and greater Pune with precision medicine.</p>
+      <div class="hero-info-pills">
+        <span class="info-pill">MBBS · MD Dermatology</span>
+        <span class="info-pill">Laser Specialist</span>
+        <span class="info-pill">Cosmetic Dermatology</span>
+        <span class="info-pill">Kondhwa Budruk, Pune</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#appt" class="btn-blue">Request Appointment</a>
+        <a href="#conditions" class="btn-outline-blue">Conditions A–Z</a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><div class="h-stat-num">3000+</div><div class="h-stat-label">Patients Treated</div></div>
+        <div class="h-stat"><div class="h-stat-num">12+</div><div class="h-stat-label">Laser Procedures</div></div>
+        <div class="h-stat"><div class="h-stat-num">10+</div><div class="h-stat-label">Years Experience</div></div>
+        <div class="h-stat"><div class="h-stat-num">MBBS MD</div><div class="h-stat-label">Qualification</div></div>
+      </div>
+    </div>
+    <div class="search-panel">
+      <div class="search-panel-head">🔍 Search Conditions & Treatments</div>
+      <div class="search-panel-body">
+        <div class="main-search">
+          <input type="text" id="condSearch" placeholder="Search diseases, conditions, treatments..." oninput="liveSearch(this.value)" onkeydown="if(event.key==='Enter')liveSearch(this.value)">
+          <button onclick="liveSearch(document.getElementById('condSearch').value)">GO</button>
+        </div>
+        <div class="alpha-label">Browse by first letter</div>
+        <div class="alpha-row" id="alphaRow"></div>
+        <div class="search-results" id="searchResults"></div>
+        <div class="quick-cond">
+          <div class="qc-head">Common Conditions</div>
+          <div class="cond-tags">
+            <span class="cond-tag" onclick="tagSearch('Acne')">Acne</span>
+            <span class="cond-tag" onclick="tagSearch('Pigmentation')">Pigmentation</span>
+            <span class="cond-tag" onclick="tagSearch('Laser Hair Removal')">Laser Hair Removal</span>
+            <span class="cond-tag" onclick="tagSearch('Hair Loss')">Hair Loss</span>
+            <span class="cond-tag" onclick="tagSearch('Psoriasis')">Psoriasis</span>
+            <span class="cond-tag" onclick="tagSearch('Eczema')">Eczema</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="content-grid">
+  <div>
+    <section id="conditions">
+      <div class="section-label-blue">Conditions</div>
+      <h2 class="section-h2">Diseases & Conditions A–Z</h2>
+      <div class="condition-grid">
+        <div class="cond-card"><div class="cond-letter">A</div><div><div class="cond-name">Acne Vulgaris</div><div class="cond-type">Inflammatory Skin</div></div></div>
+        <div class="cond-card"><div class="cond-letter">A</div><div><div class="cond-name">Alopecia Areata</div><div class="cond-type">Hair Disorder</div></div></div>
+        <div class="cond-card"><div class="cond-letter">D</div><div><div class="cond-name">Dermatitis / Eczema</div><div class="cond-type">Chronic Skin</div></div></div>
+        <div class="cond-card"><div class="cond-letter">F</div><div><div class="cond-name">Fungal Infections</div><div class="cond-type">Infectious</div></div></div>
+        <div class="cond-card"><div class="cond-letter">H</div><div><div class="cond-name">Hyperpigmentation</div><div class="cond-type">Pigmentation</div></div></div>
+        <div class="cond-card"><div class="cond-letter">M</div><div><div class="cond-name">Melasma</div><div class="cond-type">Pigmentation</div></div></div>
+        <div class="cond-card"><div class="cond-letter">P</div><div><div class="cond-name">Psoriasis</div><div class="cond-type">Chronic Skin</div></div></div>
+        <div class="cond-card"><div class="cond-letter">R</div><div><div class="cond-name">Rosacea</div><div class="cond-type">Inflammatory</div></div></div>
+        <div class="cond-card"><div class="cond-letter">S</div><div><div class="cond-name">Scars & Keloids</div><div class="cond-type">Post-Traumatic</div></div></div>
+        <div class="cond-card"><div class="cond-letter">U</div><div><div class="cond-name">Urticaria / Hives</div><div class="cond-type">Allergic</div></div></div>
+        <div class="cond-card"><div class="cond-letter">V</div><div><div class="cond-name">Vitiligo</div><div class="cond-type">Pigmentation</div></div></div>
+        <div class="cond-card"><div class="cond-letter">W</div><div><div class="cond-name">Warts & Molluscum</div><div class="cond-type">Viral</div></div></div>
+      </div>
+    </section>
+
+    <section id="treatments">
+      <div class="section-label-blue">Procedures</div>
+      <h2 class="section-h2">Laser & Skin Treatments</h2>
+      <div class="treatment-list">
+        <div class="treatment-item"><div class="ti-icon">⚡</div><div class="ti-body"><h4>Laser Hair Removal</h4><p>Diode & Nd:YAG laser for permanent hair reduction on all skin types</p></div><span class="ti-badge badge-laser">Laser</span></div>
+        <div class="treatment-item"><div class="ti-icon">🔬</div><div class="ti-body"><h4>Fractional CO2 Laser</h4><p>Skin resurfacing for scars, wrinkles, and uneven texture</p></div><span class="ti-badge badge-laser">Laser</span></div>
+        <div class="treatment-item"><div class="ti-icon">✨</div><div class="ti-body"><h4>Q-Switch Laser</h4><p>Pigmentation, tattoo removal, and skin brightening</p></div><span class="ti-badge badge-laser">Laser</span></div>
+        <div class="treatment-item"><div class="ti-icon">💉</div><div class="ti-body"><h4>Botox & Dermal Fillers</h4><p>Anti-wrinkle injections and volumization for youthful skin</p></div><span class="ti-badge badge-cosmetic">Cosmetic</span></div>
+        <div class="treatment-item"><div class="ti-icon">🧪</div><div class="ti-body"><h4>Chemical Peels</h4><p>Medical-grade peels for acne, pigmentation, and skin renewal</p></div><span class="ti-badge badge-cosmetic">Cosmetic</span></div>
+        <div class="treatment-item"><div class="ti-icon">💊</div><div class="ti-body"><h4>Medical Dermatology</h4><p>Evidence-based treatment of psoriasis, eczema, and chronic skin conditions</p></div><span class="ti-badge badge-medical">Medical</span></div>
+        <div class="treatment-item"><div class="ti-icon">💇</div><div class="ti-body"><h4>PRP Hair Therapy</h4><p>Platelet-rich plasma treatment for hair loss and alopecia</p></div><span class="ti-badge badge-medical">Medical</span></div>
+        <div class="treatment-item"><div class="ti-icon">🌟</div><div class="ti-body"><h4>Microneedling & RF</h4><p>Collagen induction for scars, skin tightening, and rejuvenation</p></div><span class="ti-badge badge-cosmetic">Cosmetic</span></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sb-card">
+      <div class="sb-card-head">📅 Clinic Hours</div>
+      <div class="sb-card-body">
+        <div class="sb-info-row"><span>Monday – Friday</span><span>10 AM – 7 PM</span></div>
+        <div class="sb-info-row"><span>Saturday</span><span>10 AM – 5 PM</span></div>
+        <div class="sb-info-row"><span>Sunday</span><span>Closed</span></div>
+        <br>
+        <a href="#appt" class="sb-appt">Request Appointment →</a>
+      </div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-card-head">📍 Location</div>
+      <div class="sb-card-body" style="font-size:0.85rem; color:var(--text-mid); line-height:1.7;">
+        <p>Shop No 4, First Floor,<br>Commercial Complex,<br>Mandot Tower Road,<br>Kondhwa Budruk,<br><strong style="color:var(--text)">Pune – 411048</strong></p>
+        <br>
+        <a href="https://maps.google.com" target="_blank" style="color:var(--blue); font-size:0.82rem; font-weight:600; text-decoration:none;">📍 View on Map →</a>
+      </div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-card-head">🔬 Specializations</div>
+      <div class="sb-card-body">
+        <div class="sb-info-row"><span>MBBS, MD (DVL)</span><span>✓</span></div>
+        <div class="sb-info-row"><span>Laser Procedures</span><span>✓</span></div>
+        <div class="sb-info-row"><span>Cosmetic Dermatology</span><span>✓</span></div>
+        <div class="sb-info-row"><span>Medical Dermatology</span><span>✓</span></div>
+      </div>
+    </div>
+    <div class="sb-card sb-emergency">
+      <div class="sb-card-head">⚠️ Urgent Skin Concerns</div>
+      <div class="sb-card-body">
+        <p>For urgent skin issues — severe allergic reactions, acute flare-ups — please call ahead for priority appointments.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="appt-section" id="appt">
+  <div class="appt-inner">
+    <div class="appt-left">
+      <h2>Request an Appointment</h2>
+      <p>We strive to offer appointments at your convenience. Fill out the form and our team will confirm your booking within 24 hours.</p>
+      <div class="appt-steps">
+        <div class="appt-step"><div class="as-num">1</div><div class="as-text"><h4>Submit your request</h4><p>Fill out the form with your contact details and concern.</p></div></div>
+        <div class="appt-step"><div class="as-num">2</div><div class="as-text"><h4>Receive confirmation</h4><p>Our team will call to confirm your appointment slot.</p></div></div>
+        <div class="appt-step"><div class="as-num">3</div><div class="as-text"><h4>Attend your consultation</h4><p>Visit us at Kondhwa Budruk for your thorough skin evaluation.</p></div></div>
+      </div>
+    </div>
+    <div class="appt-form-panel">
+      <h3>Patient Appointment Form</h3>
+      <div class="af-2col">
+        <div class="af-row"><label>First Name</label><input type="text" placeholder="First name"></div>
+        <div class="af-row"><label>Last Name</label><input type="text" placeholder="Last name"></div>
+      </div>
+      <div class="af-row"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="af-row"><label>Condition / Treatment</label><select>
+        <option>Laser Hair Removal</option>
+        <option>Acne Treatment</option>
+        <option>Pigmentation / Melasma</option>
+        <option>Anti-Ageing / Fillers / Botox</option>
+        <option>Hair Loss / PRP</option>
+        <option>Psoriasis / Eczema</option>
+        <option>Chemical Peel</option>
+        <option>General Skin Consultation</option>
+        <option>Other</option>
+      </select></div>
+      <div class="af-2col">
+        <div class="af-row"><label>Preferred Date</label><input type="date"></div>
+        <div class="af-row"><label>Preferred Time</label><select><option>Morning (10–12 PM)</option><option>Afternoon (12–3 PM)</option><option>Evening (3–7 PM)</option></select></div>
+      </div>
+      <div class="af-row"><label>Additional Notes</label><textarea placeholder="Briefly describe your concern..."></textarea></div>
+      <button class="af-submit">Submit Appointment Request</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="fb-logo">Dr. Monica Jain (MBBS, MD)</div>
+      <p>Laser & Dermatology Clinic · Shop No 4, First Floor, Commercial Complex, Mandot Tower Road, Kondhwa Budruk, Pune – 411048</p>
+    </div>
+    <div class="footer-col"><h5>Laser Treatments</h5><ul><li><a href="#">Laser Hair Removal</a></li><li><a href="#">CO2 Laser Resurfacing</a></li><li><a href="#">Q-Switch Laser</a></li><li><a href="#">IPL Photofacial</a></li></ul></div>
+    <div class="footer-col"><h5>Skin Conditions</h5><ul><li><a href="#">Acne Management</a></li><li><a href="#">Pigmentation</a></li><li><a href="#">Psoriasis</a></li><li><a href="#">Vitiligo</a></li></ul></div>
+    <div class="footer-col"><h5>Patient Info</h5><ul><li><a href="#">New Patients</a></li><li><a href="#">Book Appointment</a></li><li><a href="#">Clinic Location</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Dr. Monica Jain Laser Clinic. All rights reserved. Kondhwa Budruk, Pune – 411048.</p>
+    <p>MBBS, MD Dermatology</p>
+  </div>
+</footer>
+
+<script>
+const conditions = [
+  {name:'Acne Vulgaris',group:'Inflammatory'},
+  {name:'Acne Scars',group:'Inflammatory'},
+  {name:'Alopecia Areata',group:'Hair'},
+  {name:'Androgenic Hair Loss',group:'Hair'},
+  {name:'Atopic Dermatitis',group:'Chronic'},
+  {name:'Chemical Peel',group:'Treatment'},
+  {name:'CO2 Laser',group:'Laser'},
+  {name:'Dermatitis',group:'Chronic'},
+  {name:'Eczema',group:'Chronic'},
+  {name:'Fractional Laser',group:'Laser'},
+  {name:'Fungal Infection',group:'Infectious'},
+  {name:'Hair Loss',group:'Hair'},
+  {name:'Hyperpigmentation',group:'Pigmentation'},
+  {name:'IPL Photofacial',group:'Laser'},
+  {name:'Keloids & Scars',group:'Scarring'},
+  {name:'Laser Hair Removal',group:'Laser'},
+  {name:'Melasma',group:'Pigmentation'},
+  {name:'Microneedling',group:'Treatment'},
+  {name:'Pigmentation',group:'Pigmentation'},
+  {name:'PRP Therapy',group:'Treatment'},
+  {name:'Psoriasis',group:'Chronic'},
+  {name:'Q-Switch Laser',group:'Laser'},
+  {name:'Rosacea',group:'Inflammatory'},
+  {name:'Sunburn & Sun Damage',group:'Pigmentation'},
+  {name:'Urticaria',group:'Allergic'},
+  {name:'Vitiligo',group:'Pigmentation'},
+  {name:'Warts',group:'Viral'},
+];
+
+// Build alpha row
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const alphaRow = document.getElementById('alphaRow');
+letters.forEach(l => {
+  const btn = document.createElement('button');
+  btn.className = 'alpha-btn';
+  btn.textContent = l;
+  btn.onclick = () => alphaSearch(l, btn);
+  alphaRow.appendChild(btn);
+});
+
+function alphaSearch(letter, btn) {
+  document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = conditions.filter(c => c.name.startsWith(letter));
+  showResults(filtered, letter);
+}
+
+function liveSearch(q) {
+  if(!q.trim()) { document.getElementById('searchResults').classList.remove('show'); return; }
+  const filtered = conditions.filter(c => c.name.toLowerCase().includes(q.toLowerCase()));
+  showResults(filtered, q);
+}
+
+function tagSearch(q) {
+  document.getElementById('condSearch').value = q;
+  liveSearch(q);
+}
+
+function showResults(items, label) {
+  const box = document.getElementById('searchResults');
+  if(!items.length) { box.innerHTML = '<p style="font-size:0.82rem;color:#888;padding:0.5rem 0">No results found for "'+label+'"</p>'; box.classList.add('show'); return; }
+  const groups = {};
+  items.forEach(i => { if(!groups[i.group]) groups[i.group]=[];  groups[i.group].push(i.name); });
+  let html = '';
+  for(const g in groups) {
+    html += '<div class="result-group"><div class="result-group-head">'+g+'</div>';
+    groups[g].forEach(n => { html += '<div class="result-item" onclick="alert(\'Book an appointment for '+n+' — fill the form below!\')">'+n+'</div>'; });
+    html += '</div>';
+  }
+  box.innerHTML = html;
+  box.classList.add('show');
+}
+</script>
+</body>
+</html>
